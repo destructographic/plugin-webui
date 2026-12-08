@@ -1,0 +1,11 @@
+[package]
+name = "plugin-webui"
+description = "Serve a plugin's HTML/JS editor to the user's browser over loopback, bridging parameters and gestures"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

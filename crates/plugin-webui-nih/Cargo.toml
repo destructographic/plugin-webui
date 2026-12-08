@@ -1,0 +1,15 @@
+[package]
+name = "plugin-webui-nih"
+description = "nih-plug editor for plugin-webui, with the X11 child window hosts expect"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+plugin-webui.workspace = true
+nih_plug.workspace = true
+x11rb.workspace = true
+
+[dev-dependencies]
+x11rb.workspace = true

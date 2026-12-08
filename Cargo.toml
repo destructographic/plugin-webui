@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["crates/plugin-webui", "crates/plugin-webui-nih", "examples/gain"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+plugin-webui = { path = "crates/plugin-webui" }
+plugin-webui-nih = { path = "crates/plugin-webui-nih" }
+# Pinned to the revision CHIMERA ships with (chimera-vocal-synth @ 30f0e93). No default features:
+# nih-plug's VST3 export pulls in GPLv3 vst3-sys, and this project builds CLAP only.
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de421011f41a6d10fc8c7a6084e4f4dee0143683", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+x11rb = "0.13"
+
+# A plugin runs inside the host's process: a panic must unwind (nih-plug catches it at the host
+# boundary) rather than abort the DAW. Build plugins with `--profile plugin`.
+[profile.plugin]
+inherits = "release"
+panic = "unwind"

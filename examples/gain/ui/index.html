@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Gain</h1>
+    <output id="readout" for="gain">…</output>
+    <input id="gain" type="range" min="0" max="1" step="any" value="0.8333" aria-label="Gain" disabled>
+    <div class="scale" aria-hidden="true"><span class="min">−60</span><span class="zero">0</span><span class="max">+12</span></div>
+    <p class="hint">Double-click the slider for 0 dB.</p>
+    <p id="status" hidden>No answer from the plugin. Close and reopen its window in the DAW.</p>
+  </main>
+  <script src="/__webui/client.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
